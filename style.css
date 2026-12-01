@@ -73,18 +73,18 @@ body {
   visibility: hidden;
 }
 
-.enter-pill {
+/* .enter-pill {
   padding: 14px 28px;
   border-radius: 999px;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #fff;
   transition: transform 0.25s ease;
-}
+} */
 
-.enter-overlay:hover .enter-pill {
+/* .enter-overlay:hover .enter-pill {
   transform: scale(1.04);
-}
+} */
 
 /* ================= LIQUID GLASS TRONG SUỐT + KHÚC XẠ MÉP ================= */
 .liquid-glass {

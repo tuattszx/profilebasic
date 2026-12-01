@@ -38,7 +38,6 @@ const playlist = [
     },
 ];
 
-const enterOverlay = document.getElementById("enter-overlay");
 const bgVideo = document.getElementById("bg-video");
 const audio = document.getElementById("bg-audio");
 
@@ -219,11 +218,21 @@ function updatePlayState(isPlaying) {
     pauseIcon.classList.add("hidden");
   }
 }
+const unlockAudio = (e) => {
+  if (e && e.target && e.target.closest("#play-pause-btn")) return;
+  if (audio.paused) {
+    playTrack();
+  }
+};
 
 function playTrack() {
   initAudioReactive();
   audio.play()
-    .then(() => updatePlayState(true))
+    .then(() => {
+      updatePlayState(true);
+      document.removeEventListener("click", unlockAudio);
+      document.removeEventListener("keydown", unlockAudio);
+    })
     .catch(() => updatePlayState(false));
 }
 
@@ -232,11 +241,6 @@ function pauseTrack() {
   updatePlayState(false);
 }
 
-enterOverlay.addEventListener("click", () => {
-  enterOverlay.classList.add("fade-out");
-  bgVideo.play().catch(() => {});
-  playTrack();
-});
 
 playPauseBtn.addEventListener("click", () => {
   if (audio.paused) {
@@ -604,6 +608,13 @@ async function loadLeetCodeStats(username) {
 }
 
 loadTrack(currentTrackIndex);
+// Tự động chạy video và nhạc ngay khi mở trang
+bgVideo.play().catch(() => {});
+playTrack();
+
+// Dự phòng: nếu trình duyệt chặn tự phát tiếng khi chưa có thao tác, tự bật nhạc ở lần chạm/click đầu tiên
+document.addEventListener("click", unlockAudio);
+document.addEventListener("keydown", unlockAudio);
 initGmailCopy();
 initTypewriterBio();
 updateRealViewCount();
